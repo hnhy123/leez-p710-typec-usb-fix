@@ -1,9 +1,9 @@
 #!/bin/bash
 # LeeZ P710 Type-C 修复:重刷 dtb(内核升级后重新执行)
-# 用法: ./reapply_dtb_fix.sh <设备IP>   (默认 10.161.175.55)
+# 用法: ./reapply_dtb_fix.sh <设备IP>
 # 需要: sshpass 或已配置 ssh 免密;修复 dtb 在本目录
 set -e
-DEV_IP=${1:-10.161.175.55}
+DEV_IP=${1:-192.168.x.x}
 DTB=rk3399-leez-p710-fixed.dtb
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
