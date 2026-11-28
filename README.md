@@ -57,8 +57,23 @@ device/sink 角色。
 
 ## 使用方法 / Install
 
+### 场景 A:重新烧写固件后(设备端一键安装)
+
+烧写完 Armbian、连上网络后,在**设备上**执行:
+
 ```bash
-# 主机执行(需 ssh 可达设备,默认 IP 10.161.175.55,可传参)
+wget -qO install.sh https://raw.githubusercontent.com/hnhy123/leez-p710-typec-usb-fix/main/install.sh
+bash install.sh
+```
+
+脚本会自动定位 dtb、从本仓库下载修复版、md5 校验、备份原版、替换并提示重启。
+若设备无法直连 GitHub,在 PC 上下载 `rk3399-leez-p710-fixed.dtb` 后
+scp 到设备,改用本地文件模式:`bash install.sh ./rk3399-leez-p710-fixed.dtb`
+(支持 `DRYRUN=1` 先检查不写入)。
+
+### 场景 B:从另一台电脑推送
+
+```bash
 ./reapply_dtb_fix.sh <设备IP>
 ```
 
