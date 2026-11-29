@@ -1,4 +1,4 @@
-# Leez P710 (RK3399) Type-C U盘修复 — Armbian Device Tree 补丁
+# Leez P710 (RK3399) Type-C 接口外设识别问题解决 — Armbian Device Tree 补丁
 
 > **Fix Type-C USB host on Leez P710 running Armbian (mainline kernel)** —
 > the upstream `rk3399-leez-p710.dts` is missing the FUSB302 Type-C controller
