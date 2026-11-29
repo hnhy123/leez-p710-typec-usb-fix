@@ -1,4 +1,4 @@
-# Leez P710 (RK3399) Type-C口插入外设识别问题修复 — Armbian Device Tree 补丁
+# Leez P710 (RK3399) Type-C U盘修复 — Armbian Device Tree 补丁
 
 > **Fix Type-C USB host on Leez P710 running Armbian (mainline kernel)** —
 > the upstream `rk3399-leez-p710.dts` is missing the FUSB302 Type-C controller
@@ -105,6 +105,13 @@ cat /sys/class/typec/port0/data_role     # 插U盘时应变为 [host] device
 `apt upgrade` 更新内核会生成新的 dtb 目录并覆盖本修复,重新执行
 `reapply_dtb_fix.sh` 即可。若新内核的设备树基线有变化,建议对新的
 `rk3399-leez-p710.dtb` 反编译后按上面 3 处修改重新打补丁。
+
+## 其他系统 / Other OS
+
+- **刷了飞牛OS(fnOS)?** fnOS 精简内核(`6.18.18-trim`)上本 dtb **不适用**
+  (其 inno-usb2 OTG 状态机与 VBUS 时序不同,需 `dr_mode=host` 方案),
+  请使用专门的 fnOS 仓库:[leez-p710-fnos](https://github.com/hnhy123/leez-p710-fnos)
+  —— 含 Type-C 修复 + 板载 WiFi (AP6256/BCM43456) 驱动模块与固件,一键安装。
 
 ## 局限 / Limitations
 
